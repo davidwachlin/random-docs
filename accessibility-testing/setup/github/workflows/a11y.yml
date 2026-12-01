@@ -1,0 +1,31 @@
+# .github/workflows/a11y.yml
+name: accessibility
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  a11y:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22          # current axe/pa11y/Lighthouse CLIs need Node 22+
+          cache: npm
+      - run: npm ci
+      - name: Lint templates (angular-eslint templateAccessibility)
+        run: npx ng lint
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+      - name: axe scans (fail on new violations only)
+        run: npx playwright test --grep @a11y --forbid-only
+        env:
+          CI: true                  # playwright.config webServer starts `ng serve`
+      - name: Upload Playwright report (axe JSON attached per test)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a11y-report
+          path: playwright-report/
+          retention-days: 14

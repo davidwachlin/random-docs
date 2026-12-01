@@ -1,0 +1,45 @@
+{
+  "baseUrl": "http://localhost:4200",
+  "figmaFileKey": "AbC123xyz",
+  "storeDir": "design-specs",
+  "scale": 2,
+  "threshold": 0.1,
+  "styleTolerancePx": 0.5,
+  "hide": ["app-toast-host", "[data-vrt-hide]"],
+  "screens": [
+    {
+      "name": "orders-list",
+      "story": "ABC-123",
+      "feature": "Orders",
+      "release": "2027.1",
+      "figma": "https://www.figma.com/design/AbC123xyz/Project?node-id=120-4512",
+      "path": "/orders?fixture=figma",
+      "waitFor": "app-orders-list .row",
+      "viewport": { "height": 900 }
+    },
+    {
+      "name": "order-card",
+      "story": "ABC-123",
+      "feature": "Orders",
+      "release": "2027.1",
+      "figma": "120:4600",
+      "path": "/dev/gallery/order-card",
+      "selector": "app-order-card",
+      "elements": {
+        "Order card": "app-order-card .card",
+        "Header/Title": "app-order-card h2",
+        "Actions": "app-order-card .actions",
+        "Actions/Review": "app-order-card button.review",
+        "Review/Label": { "selector": "app-order-card button.review", "props": ["color", "font-size", "font-weight"] },
+        "Status chip": { "selector": "app-order-card .status-chip", "skip": ["width"] }
+      }
+    },
+    {
+      "name": "order-card-empty",
+      "story": "ABC-123",
+      "figma": "120:4700",
+      "path": "/dev/gallery/order-card?state=empty",
+      "selector": "app-order-card"
+    }
+  ]
+}
