@@ -15,4 +15,4 @@ Research and setup (December 2026) for accessibility testing of an Angular 20 + 
 
 Related: [../angular-miller-columns-text-wrap-virtual-scroll-a11y.md](../angular-miller-columns-text-wrap-virtual-scroll-a11y.md) (wrapping text in virtualized CDK lists).
 
-[../tab-capture/](../tab-capture/README.md) is a script that screenshots every Tab stop on a page.
+[../tab-capture/](../tab-capture/README.md) is a script that screenshots every Tab stop on a page. [../keyboard-capture/](../keyboard-capture/README.md) does that and also tests arrow keys, Home and End.

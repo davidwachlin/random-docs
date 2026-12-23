@@ -10,4 +10,4 @@ A TypeScript script that presses Tab through a web page in Playwright, takes a s
 | `tab-order.spec.ts` | Runs it as a Playwright test. Set the route first |
 | `tab-capture.criteria.spec.ts` | The tool's own tests. Run them after changing `tab-capture.ts` |
 
-Status: tested in Chromium on Linux only. Arrow keys aren't supported yet.
+Status: tested in Chromium on Linux only. This tool presses Tab only. To check arrow keys, Home and End inside lists, trees, tabs and menus as well, use [keyboard-capture](../keyboard-capture/README.md).
