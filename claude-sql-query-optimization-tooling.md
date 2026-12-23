@@ -53,16 +53,14 @@ Directory sites (mcpmarket, skills.sh, claudemarketplaces, vibeindex, skillselio
 |---|---|---|---|
 | **Postgres MCP Pro** (crystaldba/postgres-mcp, MIT) | Connects to the DB (stdio or SSE; Docker, pipx or uv) | Health checks (index health, cache hit rate, vacuum, connections, sequences, replication lag); `explain_query` incl. hypothetical indexes via HypoPG; workload analysis from `pg_stat_statements`; index tuning using an approach modeled on SQL Server's Database Tuning Advisor anytime algorithm; experimental LLM-proposed index sets validated with HypoPG. A directory listing says PG 15–17 supported. | Has `unrestricted` and `restricted` access modes; use **restricted**. Needs `pg_stat_statements` and `hypopg` loaded: a DBA/platform request in each lower env. |
 | **pgtuner-mcp** (isdaniel) | Connects to DB | Slow query retrieval, EXPLAIN analysis, HypoPG index testing, unused/duplicate index detection, config and health analysis, `pg_stat_io` on PG16+; docs include a minimal-privilege role grant script. | Smaller project; review before use. Good example of a least-privilege monitoring role. |
-| **pganalyze MCP server** (public preview, May 2026) | Hosted; **no direct DB connection**, reads pganalyze's collected stats | Top queries, historical EXPLAIN plans, Index Advisor runs, check-up issues, trace-to-plan lookup (pairs with Honeycomb). `claude mcp add --transport http pganalyze https://app.pganalyze.com/mcp` | Strongest safety story (no raw SQL access, parameter redaction in basic mode, PII filtering in collector). **Only relevant if your org already pays for pganalyze.** |
 | **slowplan** and **MCP Database Doctor** | Offline: reads EXPLAIN plan text/JSON or SQL, never connects | Ranked findings from a plan (seq scans, bad estimates), migration linting, conservative index suggestions. | No DB credentials needed. Small projects; fine as a second opinion on plans Claude already fetched. |
-| APM MCPs (e.g. Scout, Honeycomb) | Hosted | Pull slow endpoints/traces and N+1 signatures into the session; one case study found a trace with 418 SQL queries. | Only if you use those APMs. |
 
-**Read-only is not automatically safe.** pganalyze's comparison notes some Postgres MCP servers rely on a `READ ONLY TRANSACTION` plus checks, while others only keyword-filter and can miss writes via CTEs, functions or `EXECUTE` in `DO` blocks. Action item: confirm how *your* existing MCP enforces read-only, and make sure the database role itself is read-only (grants), not just the tool.
+**Read-only is not automatically safe.** Some Postgres MCP servers rely on a `READ ONLY TRANSACTION` plus checks, while others only keyword-filter and can miss writes via CTEs, functions or `EXECUTE` in `DO` blocks. Action item: confirm how *your* existing MCP enforces read-only, and make sure the database role itself is read-only (grants), not just the tool.
 
 ## 4. Plan analysis and index tooling Claude can lean on
 
 - **Dexter (ankane)**: automatic indexer; uses HypoPG, reads queries from logs/`pg_stat_statements`, and can be run in suggest-only mode against a lower env to generate a batch of candidate indexes for Claude to critique. Requires HypoPG.
-- **Plan viewers** (for humans reviewing Claude's work): explain.dalibo.com (PEV2), explain.depesz.com, pgMustard (paid, free trial, adds interpretation). **Caution:** these are third-party web tools and plans can contain query literals; confirm lower-env data is acceptable to paste externally before using them at work.
+- **Plan viewers** (for humans reviewing Claude's work): explain.dalibo.com (PEV2) and explain.depesz.com. **Caution:** these are third-party web tools and plans can contain query literals; confirm lower-env data is acceptable to paste externally before using them at work.
 - **Squawk** (Postgres migration linter, locking/indexing hazards) and **SQLFluff** (style): deterministic checks for the SQL Claude writes.
 - **pgTAP / plpgsql_check**: DB-level tests, covered in Bytebase's 2026 Postgres review-tools roundup.
 
@@ -86,7 +84,7 @@ Directory sites (mcpmarket, skills.sh, claudemarketplaces, vibeindex, skillselio
 | 1 (days) | Install Supabase skill (+ skim Neon); write CLAUDE.md section, `api-sql-tuning` skill, `/tune-query`; try on 3 known-slow endpoints | none |
 | 2 (1-2 wks) | Query-count budget tests; SQLFluff/Squawk hooks; `sql-reviewer` subagent | none |
 | 3 (needs DBA) | Enable `pg_stat_statements` and `hypopg` in qa/uat; trial Postgres MCP Pro (restricted) with a least-privilege role | DBA / platform approval, security review |
-| 4 (optional) | Dexter batch run on qa/uat; pganalyze/APM MCP if already licensed | licensing |
+| 4 (optional) | Dexter batch run on qa/uat | none |
 
 ## 7. Risks and open questions
 
@@ -105,11 +103,9 @@ Directory sites (mcpmarket, skills.sh, claudemarketplaces, vibeindex, skillselio
 - PlanetScale database-skills: https://skillselion.com/skills/planetscale/database-skills/postgres ; https://www.skills.sh/planetscale/database-skills/postgres
 - Postgres MCP Pro: https://github.com/crystaldba/postgres-mcp ; https://docsearch.algolia.com/mcp/docs/repo/crystaldba/postgres-mcp ; https://mcpservers.org/servers/crystaldba/postgres-mcp
 - pgtuner-mcp: https://pypi.org/project/pgtuner-mcp/0.4.1/ ; https://glama.ai/mcp/servers/isdaniel/pgtuner-mcp
-- pganalyze MCP server: https://pganalyze.com/blog/mcp-server-public-preview ; https://pganalyze.com/docs/mcp ; comparison deck: https://resources.pganalyze.com/pganalyze_Postgres_Performance_Optimization_with_AI_Tools_and_MCP_February_2026.pdf
 - slowplan: https://glama.ai/mcp/servers/b097c9xgnb ; MCP Database Doctor: https://glama.ai/mcp/servers/ar0h9jnybn
 - Dexter: https://github.com/ankane/dexter ; https://ankane.org/introducing-dexter
-- Plan visualizers: https://adamj.eu/tech/2022/06/21/optimize-postgresql-queries-from-django-using-pgmustard/ ; https://www.pgmustard.com/blog/postgres-query-plan-visualization-tools
-- N+1 / query budgets: https://qaskills.sh/skills/Pramod/n-plus-one-query-detector ; https://www.scoutapm.com/blog/acubliss-cost-of-flying-blind
+- N+1 / query budgets: https://qaskills.sh/skills/Pramod/n-plus-one-query-detector
 - Claude Code hooks for SQL: https://adriennevermorel-astro.pages.dev/articles/claude-hooks-custom-commands-for-analytics-engineers
 - Squawk/SQLFluff/pgTAP landscape: https://www.bytebase.com/blog/top-postgres-sql-review-tools/ ; review-database skill: https://skillsmp.com/creators/paultyng/skill-issue/skills-review-database
 - Generic skill listings reviewed and not recommended: https://mcpmarket.com/tools/skills/postgresql-pro ; https://jeffallan.github.io/claude-skills/skills/infrastructure/postgres-pro/

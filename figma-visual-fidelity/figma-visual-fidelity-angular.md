@@ -15,7 +15,7 @@
   - a report of how much of each frame is bound to variables.
 - **CI needs no Figma token.** The style test reads the stored specs.
 - **Answers to the three open questions** (section 9).
-- **Removed:** the Enterprise questions (answered), Argos, accepted deviations. Code Connect is cut to a short note.
+- **Removed:** the Enterprise questions (answered), accepted deviations. Code Connect is cut to a short note.
 
 ---
 
@@ -211,7 +211,7 @@ node scripts/figma-compare.mjs --fail-over 5     # optional: exit 1 if any scree
 - **Angular CDK:** overlays render in the CDK overlay container outside the component host, so screenshot the page for menus and dialogs. For virtual scroll (`cdk-virtual-scroll-viewport`), set the viewport height to the frame's height, since only visible rows render. Wait for rows (`waitFor`) before capturing.
 - **Animations:** the scripts disable CSS animations and transitions and set `reducedMotion`; `@angular/animations` users can provide `provideNoopAnimations()` in a test configuration.
 
-**Alternatives** (for reference): uiMatch (`@uimatch/cli`, experimental Figma-vs-implementation CLI with a fidelity score), `@storybook/addon-designs` (Figma frame beside each story; no diff), storybook-addon-figma-sync (React-only docs), Applitools Eyes Figma plugin (commercial). Browser extensions like Floto Design Diff, Uiprobe or Pixelay send design data to third parties; check policy before using them on internal screens.
+**Alternatives** (for reference): uiMatch (`@uimatch/cli`, experimental Figma-vs-implementation CLI with a fidelity score), `@storybook/addon-designs` (Figma frame beside each story; no diff), storybook-addon-figma-sync (React-only docs).
 
 ---
 
@@ -283,7 +283,7 @@ test('orders list', async ({ page }) => {
 - `npx playwright show-report` shows Expected / Actual / Diff with a slider; Claude can read the `*-actual.png`, `*-expected.png` and `*-diff.png` files in `test-results/`.
 - **Update flow:** change → style test + side-by-side against the stored design → once right, `--update-snapshots` in Docker → review image diffs in the PR → merge.
 
-Optional hosted review: Chromatic (Storybook-first), Percy, Applitools. They upload screenshots to their cloud, so check policy for internal apps. BackstopJS is free and self-hosted. Lost Pixel was archived in April 2026, so don't adopt it.
+BackstopJS is a free, self-hosted alternative.
 
 ---
 
@@ -444,9 +444,6 @@ Node 18+ (the scripts use built-in `fetch`). `figma-pull.mjs` has no npm depende
 - Chrome DevTools MCP: https://github.com/ChromeDevTools/chrome-devtools-mcp
 - uiMatch: https://dev.to/kosaki08/uimatch-figma-to-implementation-visual-diff-with-playwright-and-ci-1819
 - Storybook addon-designs: https://github.com/storybookjs/addon-designs
-- Applitools Figma plugin: https://applitools.com/docs/eyes/integrations/design-validation/figma-plugin
-- Playwright visual testing stability practices: https://argos-ci.com/blog/playwright-visual-regression-testing-ci
-- Lost Pixel sunset: https://argos-ci.com/blog/lost-pixel-alternatives
 - stylelint-declaration-strict-value: https://github.com/AndyOGo/stylelint-declaration-strict-value
 
 ---

@@ -6,7 +6,7 @@ Goal: Claude Code runs the checks with as little human help and as few tokens as
 
 ## 1. Recommendation
 
-**Use Playwright's own screenshot comparison. Add no visual-testing service or MCP server.**
+**Use Playwright's own screenshot comparison. No other tool or MCP server is needed.**
 
 | Part | Use | Why |
 |---|---|---|
@@ -16,8 +16,6 @@ Goal: Claude Code runs the checks with as little human help and as few tokens as
 | Small images for Claude | Screenshot elements, not whole pages | Cuts image tokens by about 90% in the example below. |
 | Guidance for Claude | Optional: the `playwright-visual-testing` skill from `mosherozen/opencode` | Smallest of the skills reviewed, with sound rules. Its tolerance setting needs changing. |
 | Debugging a page | Playwright CLI and its official skill | Microsoft recommends it over its MCP server for coding agents. |
-
-**When to choose something else:** if designers or testers must approve changes in a web page, look at a hosted service (section 5). Argos has the lowest published price of the four compared.
 
 **Check first:** can the work machine run Docker and pull from `mcr.microsoft.com`? If not, baselines only work on the machine that made them.
 
@@ -147,7 +145,7 @@ Each skill was read at its source. None is from Microsoft or Anthropic.
 | Skill | Size of main file | Good | Watch out for |
 |---|---|---|---|
 | **[mosherozen/opencode](https://github.com/mosherozen/opencode)**, `playwright-visual-testing` | 3 KB, plus 16 KB loaded only when needed | Prefers element screenshots. Says never to accept baselines without review. MIT. Last commit August 2026. | Example config allows 1% changed pixels and retries. Docker example uses 1.48.2. Part of one person's config repo. |
-| **[petrkindlmann/qa-skills](https://github.com/petrkindlmann/qa-skills)**, `visual-testing` | 18 KB | Most complete. Covers hosted tools too, and has its own evaluation tests. MIT. Last commit November 2026. | About six times larger. Example allows 0.5% changed pixels. |
+| **[petrkindlmann/qa-skills](https://github.com/petrkindlmann/qa-skills)**, `visual-testing` | 18 KB | Most complete. Has its own evaluation tests. MIT. Last commit November 2026. | About six times larger. Example allows 0.5% changed pixels. |
 | **[testdino-hq/playwright-skill](https://github.com/testdino-hq/playwright-skill)**, `core/visual-regression.md` | 39 KB for the visual guide | Broad Playwright coverage, including an Angular guide. MIT. Last commit December 2026. | About 9,700 tokens to load the visual guide. Suggests 1%. |
 | **[maxrihter/claude-skill-visual-regression](https://github.com/maxrihter/claude-skill-visual-regression)** | 14 KB | Clear steps. Asks before updating baselines. MIT. | Stops to ask about every failure, so it can't run unattended. Pins Playwright 1.50.1. Commits baselines itself. Allows 1%. Last commit July 2026. |
 
@@ -197,9 +195,7 @@ Claude Code's own [permission rules](https://code.claude.com/docs/en/permissions
 
 "Ask" rules win over "allow", so Claude checks and fixes freely but needs approval for any command with `-u` or `--update-snapshots`. A test name containing `-u` also prompts, which is harmless. These rules match command text and aren't a security barrier, so review changed images in the pull request too.
 
-## 5. Other tools
-
-### Open source
+## 5. Other open-source tools
 
 | Tool | Latest release | Verdict |
 |---|---|---|
@@ -208,24 +204,6 @@ Claude Code's own [permission rules](https://code.claude.com/docs/en/permissions
 | **[reg-suit](https://www.npmjs.com/package/reg-suit)** 0.14.5 | August 2025 | Older release; not reviewed further. |
 | **[odiff](https://www.npmjs.com/package/odiff-bin)** 4.5.1 | December 2026 | Fast image comparison with a Playwright add-on. Consider only if comparison time becomes a problem. |
 | **Storybook** | Version 11.1, December 2026 | Version 11 needs Angular 21 or later. Angular 20 needs version 10 or earlier. A lot of setup just for screenshots. |
-| **Lost Pixel** | November 2024 | Avoid. It is [being shut down](https://argos-ci.com/blog/lost-pixel-alternatives). |
-
-### Hosted services
-
-These store screenshots off site and give people a page to approve changes. Expect a security review.
-
-| Service | Free | Paid | How Claude connects |
-|---|---|---|---|
-| **[Argos](https://argos-ci.com/pricing)** | 5,000 screenshots a month, one person | From $100/month for 35,000, then $0.003 each. SAML sign-on is $200/month extra. | [MCP server, CLI and skills](https://argos-ci.com/docs/agents/agents) on every plan. The CLI can list only the changes needing review, and can approve or reject. |
-| **[Percy](https://www.browserstack.com/pricing?product=percy)** | 5,000 a month | $199/month billed yearly for 10,000, then $0.036 each. Includes an AI review agent. | BrowserStack's MCP server |
-| **[Chromatic](https://www.chromatic.com/pricing)** * | 5,000 a month, Chrome only | $179/month for 35,000; $399 for 85,000; then $0.008 each | Its own MCP server, in beta. Built mainly around Storybook, but takes Playwright tests. |
-| **[Applitools](https://applitools.com/platform-pricing/)** | Trial only | $667/month billed yearly for 1,000 page checks | Its own MCP server, included |
-
-\* Chromatic's own page couldn't be opened. Its figures come from several third-party pages dated September to November 2026; confirm before relying on them.
-
-Usage adds up quickly: 20 screens at 2 widths, run 10 times a day for 22 working days, is 8,800 screenshots a month. That is over every free allowance above.
-
-**TestDino** ([MCP package](https://www.npmjs.com/package/testdino-mcp)) isn't a comparison tool. It stores Playwright results in its hosted dashboard and lets Claude query failures and their screenshots. It's only worth considering for a large CI suite. Its [visual testing article](https://testdino.com/blog/playwright-mcp-visual-testing) doesn't give setup, pricing or token figures.
 
 ## 6. Suggested order
 
@@ -234,7 +212,6 @@ Usage adds up quickly: 20 screens at 2 widths, run 10 times a day for 22 working
 3. Create baselines, **look at them once yourself**, run the tests three times to confirm they're stable, then commit.
 4. Add the permission rules and the CLAUDE.md lines.
 5. Use it for two weeks. Add the skill only if Claude writes poor tests.
-6. Consider a hosted service only if reviewing images in pull requests becomes a problem.
 
 ### Prompt for Claude Code
 
@@ -249,14 +226,12 @@ the tests three times, then stop and list the baseline files for my review.
 ## 7. How this was checked
 
 - **Run on a small Angular 20.3 app** (Material, CDK virtual scroll): the config and sample test above, reporter output sizes, the colour table and the three install commands in section 4.
-- **Read at the source:** the four skills, the Playwright CLI and MCP readmes, the generated Test Agent files, and the Argos, Percy and Applitools pricing pages.
-- **Not tested:** the Docker container itself (the same browser server was run without Docker), the permission rules in a live session, BackstopJS, and every hosted service. The tests used Chromium 159, not the version shipped with Playwright 1.66.1.
-- **Token use of MCP servers and hosted tools wasn't measured.** Those comparisons rest on the vendors' own statements.
+- **Read at the source:** the four skills, the Playwright CLI and MCP readmes, and the generated Test Agent files.
+- **Not tested:** the Docker container itself (the same browser server was run without Docker), the permission rules in a live session, and BackstopJS. The tests used Chromium 159, not the version shipped with Playwright 1.66.1.
+- **Token use of the MCP server wasn't measured.** That comparison rests on Microsoft's own statements.
 
 ## Sources
 
 - [Mainmatter: local visual regression testing](https://mainmatter.com/blog/2026/11/03/local-visual-regression-testing/)
 - Playwright: [visual comparisons](https://playwright.dev/docs/test-snapshots), [reporters](https://playwright.dev/docs/test-reporters), [command line](https://playwright.dev/docs/test-cli), [Docker](https://playwright.dev/docs/docker), [release notes](https://playwright.dev/docs/release-notes)
 - Claude: [image tokens](https://platform.claude.com/docs/en/build-with-claude/vision), [reducing cost](https://code.claude.com/docs/en/costs), [permissions](https://code.claude.com/docs/en/permissions)
-- Argos: [how agents review changes](https://argos-ci.com/blog/ai-visual-testing), [comparison with Percy](https://argos-ci.com/compare/percy)
-- Chromatic figures: [usagepricing.com](https://www.usagepricing.com/blueprint/chromatic), [productbuilderstack.com](https://productbuilderstack.com/tools/chromatic/)

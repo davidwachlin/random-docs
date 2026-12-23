@@ -46,7 +46,7 @@ Research backs this up. SkillsBench ran 7,308 trajectories with and without skil
 **Partly, and not as much as they should have been.**
 
 What the original proposals were based on:
-- The workflow (capture SQL → baseline EXPLAIN → diagnose → hypothesize → prove equivalence → re-measure → lock in with a test) was my synthesis. It drew on general Postgres practice and the earlier research doc, which itself drew on directory listings, vendor blog posts, and the Postgres MCP Pro and pganalyze docs.
+- The workflow (capture SQL → baseline EXPLAIN → diagnose → hypothesize → prove equivalence → re-measure → lock in with a test) was my synthesis. It drew on general Postgres practice and the earlier research doc, which itself drew on directory listings, vendor blog posts, and the Postgres MCP Pro docs.
 - Claude Code mechanics (skill/subagent frontmatter, `$ARGUMENTS`, MCP commands, hook format) were checked against the official Claude Code docs. Those parts are solid.
 - **I had not read the vendor skills' actual content** when I wrote `api-sql-tuning`. The guide said "defer to `postgres-best-practices`" without knowing what it contained. That's now fixed.
 - **No evals.** By Anthropic's guidance and the SkillsBench result, an un-evaluated, model-written skill should be treated as a hypothesis.

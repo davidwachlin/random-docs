@@ -493,9 +493,7 @@ Alternative: **pgtuner-mcp** (smaller project; includes a least-privilege role g
 ## Phase 6: Optional extras
 
 - **Dexter** (automatic indexer, suggest-only): `gem install pgdexter`, then run against qa/uat with `pg_stat_statements` + HypoPG to get candidate indexes. Have Claude critique them. Without `--create` it only suggests.
-- **pganalyze MCP**: only if the org already licenses pganalyze. It doesn't connect to the DB directly. `claude mcp add --transport http pganalyze https://app.pganalyze.com/mcp`
-- **APM MCPs** (Datadog, Honeycomb, etc.): if available, use them to find slow endpoints and N+1 traces, then feed those into `/tune-query`.
-- **Plan viewers** for humans: explain.dalibo.com, explain.depesz.com, pgMustard. These are external sites, so check data policy before pasting plans that contain literal values.
+- **Plan viewers** for humans: explain.dalibo.com and explain.depesz.com. These are external sites, so check data policy before pasting plans that contain literal values.
 
 ---
 

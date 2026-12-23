@@ -136,7 +136,6 @@ Everything here lives in the repo, so the whole team gets it.
 - [ ] **Component-level axe tests:** only with a runner that uses a real browser (Karma, or Vitest browser mode after upgrading to Angular 21+). jsdom can't check contrast. Not tested here.
 - [ ] **Lighthouse score trend:** `npx @lhci/cli@0.16.x autorun --upload.target=filesystem` as a separate, non-blocking job. **Never** use the default public upload. Not tested here.
 - [ ] **Screen-reader automation** for 2–3 critical flows with [Guidepup](https://github.com/guidepup/guidepup) on a macOS runner. Not tested here.
-- [ ] **Deque `axe-accessibility` plugin:** only if security approves Deque (see the decision record, F7/F8).
 
 ---
 

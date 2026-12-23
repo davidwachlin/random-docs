@@ -28,7 +28,6 @@ No single tool verifies keyboard navigation. Rule-based scanners read the page w
 | Testing Library user-event | Component tests | Simulated | Yes | Free, MIT |
 | Angular CDK component harnesses | Component tests | Simulated in unit tests | Yes | Free, MIT |
 | Accessibility Insights for Web | Guided manual test | You press them | No | Free, MIT |
-| axe DevTools keyboard guided test | Guided or AI-assisted test | Yes | No | Commercial; check current plans |
 | IBM Equal Access Accessibility Checker | Extension and scanner | No, draws the tab order | Scanner only | Free, open source |
 | Firefox Accessibility Inspector | Browser DevTools | No, draws the tab order | No | Free |
 | taba11y | Browser extension | No, draws the tab order | No | Free |
@@ -123,13 +122,6 @@ await expect(page.getByRole('button', { name: 'Edit' })).toBeFocused();
 - **Limits:** You do the tabbing and confirm the results.
 - **More:** [FastPass guide](https://accessibilityinsights.io/docs/web/getstarted/fastpass/)
 
-### axe DevTools keyboard guided test (Deque)
-
-- **Official site:** https://www.deque.com/axe/devtools/ ([keyboard test docs](https://docs.deque.com/devtools-for-web/4/en/devtools-igt-keyboard))
-- **GitHub:** None for the extension; it's a commercial product. Its open-source engine is axe-core, listed below.
-- **What it does:** Tabs through the page for you and checks for keyboard traps, missing focus indicators and skipped controls. An optional mode uses AI to analyze the stops, and a person confirms the findings.
-- **Limits:** The documentation carries a "Not for use with personal data" notice and doesn't say where AI analysis runs. Get security approval before using it on pages with sensitive data.
-
 ### IBM Equal Access Accessibility Checker
 
 - **Official site:** https://www.ibm.com/able/toolkit/verify/automated
@@ -179,7 +171,7 @@ The W3C **ARIA Authoring Practices Guide** describes the expected keys for each 
 | WCAG criterion | Question to answer | Best checked with |
 |---|---|---|
 | 2.1.1 Keyboard | Can every action be done without a mouse? | KeyLens, Playwright, manual |
-| 2.1.2 No Keyboard Trap | Can focus always leave a component? | KeyLens, axe DevTools, manual |
+| 2.1.2 No Keyboard Trap | Can focus always leave a component? | KeyLens, manual |
 | 2.4.1 Bypass Blocks | Does the skip link move focus? | KeyLens, Playwright |
 | 2.4.3 Focus Order | Does the order make sense? | Accessibility Insights, manual |
 | 2.4.7 Focus Visible | Is focus always visible? | KeyLens, manual |
