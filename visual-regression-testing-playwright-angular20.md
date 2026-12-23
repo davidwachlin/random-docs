@@ -151,7 +151,7 @@ Each skill was read at its source. None is from Microsoft or Anthropic.
 | **[testdino-hq/playwright-skill](https://github.com/testdino-hq/playwright-skill)**, `core/visual-regression.md` | 39 KB for the visual guide | Broad Playwright coverage, including an Angular guide. MIT. Last commit December 2026. | About 9,700 tokens to load the visual guide. Suggests 1%. |
 | **[maxrihter/claude-skill-visual-regression](https://github.com/maxrihter/claude-skill-visual-regression)** | 14 KB | Clear steps. Asks before updating baselines. MIT. | Stops to ask about every failure, so it can't run unattended. Pins Playwright 1.50.1. Commits baselines itself. Allows 1%. Last commit July 2026. |
 
-**Best fit: `mosherozen`**, with two overrides in the project's CLAUDE.md:
+**Best fit: `mosherozen`**, with these lines in the project's CLAUDE.md:
 
 ```
 Visual tests: keep threshold at 0. Never add maxDiffPixels or maxDiffPixelRatio.
@@ -165,7 +165,7 @@ Install into the project:
 npx skills add mosherozen/opencode --skill playwright-visual-testing -a claude-code
 ```
 
-`skills` is Vercel's open-source installer. Skills run with Claude's permissions, so read the files first; this one had no scripts, only instructions. **A skill is optional.** Those four CLAUDE.md lines plus Playwright cover most of the need.
+`skills` is Vercel's open-source installer. Skills run with Claude's permissions, so read the files first; this one had no scripts, only instructions. **A skill is optional.** Those three CLAUDE.md lines plus Playwright cover most of the need.
 
 ### Playwright CLI, MCP and Test Agents
 
