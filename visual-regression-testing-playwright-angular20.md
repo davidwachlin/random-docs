@@ -126,7 +126,7 @@ Run it with `npx playwright test -c playwright.visual.config.ts`. **To test at m
 
 With one fixed browser, 0 was stable over eight repeat runs. If unchanged code fails, look for the cause before raising it.
 
-**Avoid `maxDiffPixelRatio: 0.01`.** Many guides and three of the four skills below suggest it. On a 1440×900 page it allows 12,960 changed pixels. The button change was 254.
+**Avoid `maxDiffPixelRatio: 0.01`.** Many guides suggest it, and it appears in all four skills below. On a 1440×900 page it allows 12,960 changed pixels. The button change was 254.
 
 ### Angular 20, Material and CDK
 
@@ -190,12 +190,12 @@ Claude Code's own [permission rules](https://code.claude.com/docs/en/permissions
 {
   "permissions": {
     "allow": ["Bash(npx playwright test *)"],
-    "ask": ["Bash(npx playwright test *--update-snapshots*)", "Bash(npx playwright test * -u*)"]
+    "ask": ["Bash(npx playwright test *-u*)"]
   }
 }
 ```
 
-"Ask" rules win over "allow", so Claude checks and fixes freely but needs approval to accept a new look. These rules match command text and aren't a security barrier, so review changed images in the pull request too.
+"Ask" rules win over "allow", so Claude checks and fixes freely but needs approval for any command with `-u` or `--update-snapshots`. A test name containing `-u` also prompts, which is harmless. These rules match command text and aren't a security barrier, so review changed images in the pull request too.
 
 ## 5. Other tools
 
@@ -207,7 +207,7 @@ Claude Code's own [permission rules](https://code.claude.com/docs/en/permissions
 | **[reg-cli](https://www.npmjs.com/package/reg-cli)** 0.19.0 | December 2026 | Compares two folders of images and writes HTML or JSON reports. Useful only if something else takes the screenshots. |
 | **[reg-suit](https://www.npmjs.com/package/reg-suit)** 0.14.5 | August 2025 | Older release; not reviewed further. |
 | **[odiff](https://www.npmjs.com/package/odiff-bin)** 4.5.1 | December 2026 | Fast image comparison with a Playwright add-on. Consider only if comparison time becomes a problem. |
-| **Storybook** | Version 11.1, December 2026 | Version 11 needs Angular 21 or later. Angular 20 needs version 10. A lot of setup just for screenshots. |
+| **Storybook** | Version 11.1, December 2026 | Version 11 needs Angular 21 or later. Angular 20 needs version 10 or earlier. A lot of setup just for screenshots. |
 | **Lost Pixel** | November 2024 | Avoid. It is [being shut down](https://argos-ci.com/blog/lost-pixel-alternatives). |
 
 ### Hosted services
